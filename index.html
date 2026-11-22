@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kezia Quarm | Notes on Valves, Coatings, and Corrosion</title>
+<meta name="description" content="Notes from an offshore valve and fastener internship: galvanic corrosion, PTFE-coated fasteners, and why valves fail.">
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; line-height: 1.7; color: #222; max-width: 700px; margin: 0 auto; padding: 32px 20px 64px; background: #fdfdfb; }
+  header { border-bottom: 1px solid #ddd; margin-bottom: 28px; padding-bottom: 12px; }
+  header .name { font-weight: bold; font-size: 1.05rem; }
+  header .sub { color: #666; font-size: 0.95rem; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 6px; }
+  .meta { color: #666; font-size: 0.9rem; margin-bottom: 28px; }
+  h2 { font-size: 1.25rem; margin-top: 34px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f0efe9; }
+  .note { background: #f4f3ee; border-left: 3px solid #999; padding: 10px 14px; margin: 20px 0; font-size: 0.95rem; }
+  footer { margin-top: 48px; border-top: 1px solid #ddd; padding-top: 14px; color: #666; font-size: 0.9rem; }
+  a { color: #1a4f8b; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="name">Kezia Quarm</div>
+  <div class="sub">Petroleum Engineering graduate, Takoradi Technical University, Ghana</div>
+</header>
+
+<article>
+<h1>What I Learned About Bolts, Coatings, and Corrosion on an Offshore Valve Internship</h1>
+<div class="meta">Reflections from my internship at Rigworld, 2023</div>
+
+<p>In 2023 I spent several months as an intern at Rigworld in Ghana, rotating through three workshops: Steadfast, Hydrasun, and Score. I am a petroleum engineering graduate, not a corrosion specialist, so this post is a set of notes from a learner. I wrote it to organize what I saw and read, and I would welcome corrections from people who do this work every day.</p>
+
+<h2>Why two metals touching matters</h2>
+<p>When two different metals are in electrical contact in a wet, salty environment, the less noble metal corrodes faster than it would alone. This is galvanic corrosion. Carbon steel is less noble than 316 stainless steel, so in a carbon steel and 316 couple in seawater, it is the carbon steel that is attacked, not the stainless.</p>
+<p>Surface area matters as well. A small area of carbon steel coupled to a large area of stainless concentrates the attack and is the worst case. A small stainless fastener in a large carbon steel body spreads the attack out, but the carbon steel around the fastener is still the part that loses metal. A reference for ranking metals is the galvanic series (see ASTM G82).</p>
+
+<table>
+  <tr><th>Pairing</th><th>What I understand about it</th></tr>
+  <tr><td>Carbon steel with carbon steel fasteners</td><td>Same metal family, so little galvanic driving force. General corrosion and crevice attack still need managing.</td></tr>
+  <tr><td>Carbon steel with 316 stainless fasteners</td><td>Galvanic couple. The carbon steel is the anode, so the risk sits with the carbon steel around the fastener. Isolation or coatings are used to reduce it.</td></tr>
+  <tr><td>Carbon steel with PTFE-coated fasteners</td><td>The coating separates the metals and lowers the risk, but only while it is intact. A chip or pinhole exposes bare metal.</td></tr>
+</table>
+
+<h2>What I saw at Steadfast</h2>
+<p>At Steadfast, I helped manufacture stud bolts and nuts, and I saw them finished with a PTFE coating. The point of the coating is to keep the fastener from sitting in direct metal contact with the flange or valve body, and to help with corrosion resistance. What stayed with me is that a coating is a barrier, not a guarantee. It protects only as long as it is undamaged, which is why handling and inspection matter as much as the coating itself.</p>
+
+<h2>What I saw at Hydrasun and Score</h2>
+<p>At Hydrasun I worked on fixing fittings on hoses. At Score, I was part of a team of six hydrotesting pressure safety valves (PSVs) in the test bay, using a hydraulic hand pump to bring them up to pressure.</p>
+<p>One valve did not pass its first tests. It took about four attempts. The seat was damaged and the gasket was not sealing, so it leaked. I was nervous, because we were working with pressure, and I was careful to follow the team's instructions. We worked through it together, and the valve eventually passed. I felt proud afterwards, but what stayed with me more was the question of why it had been damaged in the first place. That is the question I want to spend my career on.</p>
+
+<h2>How I would check a coated fastener</h2>
+<p>This is a personal checklist built from what I was shown and what I have read. It is not a company procedure.</p>
+<ol>
+  <li><strong>Look at the coating.</strong> Check for chips, scratches, and pinholes.</li>
+  <li><strong>Check the threads.</strong> They should be clean and undamaged.</li>
+  <li><strong>Check cleanliness.</strong> Surfaces should be clean and dry before assembly.</li>
+  <li><strong>Apply torque in a controlled way.</strong> Over-tightening can damage a coating, so follow the specified procedure.</li>
+</ol>
+
+<h2>Standards I am learning about</h2>
+<p>ASME B16.34 covers pressure and temperature ratings and requirements for valves. API 598 covers inspection and testing of general-purpose valves. For pressure relief valves specifically, seat tightness testing is covered by API 527. I am still studying which of these applied to the work I observed, and I would rather say that than guess.</p>
+
+<div class="note"><strong>What I am not claiming.</strong> I did not run corrosion tests or measure how long coatings last. I do not have data to rank these pairings. These are observations and reading, shared so I can learn from others.</div>
+
+<h2>Why this matters to me</h2>
+<p>Ghana's gas and oil infrastructure depends on equipment that works every time it is asked to. Watching a valve fail on a test bench made me want to understand failure before it happens in the field: how seals, seats, and coatings degrade, and what stops it. I am applying to graduate study to build that knowledge properly, with a focus on well and pipeline integrity and the safety and reliability of gas infrastructure.</p>
+</article>
+
+<footer>
+  <p>I currently work as a Health and Safety Officer at Rigworld. These views are my own and do not describe any company's procedures.</p>
+  <p>Kezia Quarm · <a href="https://github.com/keziaquarm6">GitHub</a></p>
+</footer>
+
+</body>
+</html>
