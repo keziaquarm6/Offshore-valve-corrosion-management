@@ -1,38 +1,19 @@
-# Offshore Valve Assembly: Galvanic Corrosion Management & Prevention Package
+# Offshore Valve Corrosion: Notes from an Internship
 
-## Project Overview
-In offshore marine environments, high-pressure flow control components face severe degradation risks due to localized, crevice, and galvanic corrosion. When dissimilar metals (such as carbon steel valve bodies and high-strength alloy fasteners) interact in the presence of an electrolyte like seawater, galvanic cells form, leading to accelerated structural failure. 
+Personal notes by Kezia Quarm on galvanic corrosion, PTFE-coated fasteners, and valve testing, written after an internship at Rigworld (Steadfast, Hydrasun, and Score workshops), 2023.
 
-This repository serves as a practical engineering reference package for managing material compatibility, assessing joint integrity, and standardizing the application of PTFE (Teflon) protective conversion coatings to safeguard safety-critical offshore hardware.
+**Read the post:** https://keziaquarm6.github.io/Offshore-valve-corrosion-management/
 
----
+## What this is
 
-## 1. Material Compatibility Matrix (Galvanic Coupling in Seawater)
-This matrix standardizes component selections to prevent active galvanic couples during structural valve assemblies.
+A learner's reflection, not a company procedure or a tested engineering standard. It covers:
 
-| Subsea Component A (Body/Flange) | Fastener Component B (Stud/Nut) | Galvanic Risk Level | Mandatory Engineering Action |
-| :--- | :--- | :--- | :--- |
-| **Carbon Steel** | Standard Carbon Steel | **Medium Risk** | Regular atmospheric corrosion risk; requires base primer. |
-| **Carbon Steel** | Stainless Steel (316) | **HIGH RISK** | Severe galvanic pairing. Cathode/Anode ratio favors rapid bolt failure. **DO NOT ASSEMBLE WITHOUT ISOLATION.** |
-| **Carbon Steel** | **PTFE (Teflon) Coated Steel** | **LOW RISK** | Coating acts as a complete dielectric barrier. Approved for offshore readiness. |
+- Why galvanic coupling between carbon steel and 316 stainless steel attacks the carbon steel
+- Why a PTFE coating is a barrier that only works while intact
+- A personal checklist for inspecting coated fasteners
+- What I saw hydrotesting pressure safety valves
 
----
+## What it is not
 
-## 2. Standard Operating Procedure (SOP): Protective PTFE Coating Inspection
-To ensure field readiness, all coated fasteners must pass this four-stage quality assurance check prior to valve assembly and hydrostatic testing:
+I did not run corrosion tests or measure coating life. Nothing here should be used for field decisions without checking the relevant standards (ASTM G82, ASME B16.34, API 598, API 527) and your company's procedures.
 
-*   **Phase 1: Visual Defect Audit**
-    *   Inspect 100% of the stud bolt surface for micro-scratches, pinholes, or chips in the PTFE layer.
-    *   Reject any fasteners showing exposed bare metal, which triggers localized crevice corrosion cells.
-*   **Phase 2: Thread Geometry Verification**
-    *   Verify that thread rolling is uniform and free of burrs.
-    *   Ensure the matching nut can be thread-run smoothly by hand to prevent mechanical scraping of the Teflon layer during installation.
-*   **Phase 3: Surface Dryness & Cleanliness**
-    *   Confirm all mating surfaces are free of moisture, salt crystals, and grease before torque application.
-*   **Phase 4: Torque-Limit Compliance**
-    *   Apply torque in a controlled cross-pattern using calibrated tools to prevent uneven structural stress and coating crushing.
-
----
-
-## 3. Engineering Application & Focus
-This framework bridges localized mechanical component maintenance with macro-scale asset integrity strategies. By standardizing component preservation and tracking failure interfaces under codes like **ASME B16.34 and API 598**, operators can mitigate unexpected pressure-containment failures and systematically reduce unplanned downtime in high-pressure oil and gas systems.
