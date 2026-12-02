@@ -7,7 +7,7 @@ Personal notes by Kezia Quarm on galvanic corrosion, PTFE-coated fasteners, and 
 ## Posts
 
 1. **Offshore Valve Corrosion** (`index.html`): galvanic corrosion, PTFE-coated fasteners and valve testing, from my 2023 internship.
-2. **How Fires and Explosions Happen in Oil and Gas, and What Stops Them** (`fire-explosion-hazards.html`): the fire triangle, flammable limits, layers of protection, and three case studies (Piper Alpha 1988, Texas City 2005, Atomic Junction 2017).
+2. **How Fires and Explosions Happen in Oil and Gas, and What Stops Them** (`fire-explosion-hazards.html`): the fire triangle, flammable limits, layers of protection, and four case studies (Piper Alpha 1988, Texas City 2005, Takoradi May 2017, Atomic Junction Oct 2017).
 
 ## What this is
 
