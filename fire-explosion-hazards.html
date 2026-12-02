@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kezia Quarm | How Fires and Explosions Happen in Oil and Gas, and What Stops Them</title>
+<meta name="description" content="A learner's guide to fire and explosion hazards in oil and gas: the fire triangle, flammable limits, layers of protection, and what Piper Alpha, Texas City and Atomic Junction teach about safety valves and permits.">
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; line-height: 1.7; color: #222; max-width: 700px; margin: 0 auto; padding: 32px 20px 64px; background: #fdfdfb; }
+  header { border-bottom: 1px solid #ddd; margin-bottom: 28px; padding-bottom: 12px; }
+  header .name { font-weight: bold; font-size: 1.05rem; }
+  header .sub { color: #666; font-size: 0.95rem; }
+  nav { font-size: 0.9rem; margin-top: 8px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 6px; }
+  .meta { color: #666; font-size: 0.9rem; margin-bottom: 28px; }
+  h2 { font-size: 1.25rem; margin-top: 36px; }
+  h3 { font-size: 1.05rem; margin-top: 24px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f0efe9; }
+  .note { background: #f4f3ee; border-left: 3px solid #999; padding: 10px 14px; margin: 20px 0; font-size: 0.95rem; }
+  .summary { background: #f4f3ee; padding: 14px 18px; margin: 0 0 28px; font-size: 0.97rem; }
+  .summary ul { margin: 6px 0 0; padding-left: 20px; }
+  figure { margin: 24px 0; overflow-x: auto; }
+  figcaption { color: #666; font-size: 0.88rem; margin-top: 6px; }
+  svg { width: 100%; min-width: 620px; height: auto; display: block; }
+  footer { margin-top: 48px; border-top: 1px solid #ddd; padding-top: 14px; color: #666; font-size: 0.9rem; }
+  a { color: #1a4f8b; }
+  .refs { font-size: 0.9rem; }
+  .refs li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="name">Kezia Quarm</div>
+  <div class="sub">Petroleum Engineering graduate, Takoradi Technical University, Ghana</div>
+  <nav><a href="index.html">Post 1: Valves, coatings and corrosion</a> · Post 2: Fire and explosion hazards (this page)</nav>
+</header>
+
+<article>
+<h1>How Fires and Explosions Happen in Oil and Gas, and What Stops Them</h1>
+<div class="meta">A learner's guide, December 2026</div>
+
+<div class="summary">
+  <strong>In short</strong>
+  <ul>
+    <li>A fire needs fuel, oxygen and heat. In oil and gas the fuel is already on site, so safety work is mostly about keeping it contained and keeping ignition sources away.</li>
+    <li>Safety is built in layers. When a layer is bypassed, such as a relief valve removed or a permit not communicated, the others have to catch it.</li>
+    <li>Piper Alpha (1988), Texas City (2005) and Atomic Junction, Accra (2017) show what happens when several layers fail at once.</li>
+    <li>This is my own study, built on my internship and safety work. It is not a professional design guide.</li>
+  </ul>
+</div>
+
+<p>I am a petroleum engineering graduate. At Rigworld I watched pressure safety valves (PSVs) being tested, and I now run toolbox briefings on the safety side of the work. I am also studying fire and explosion hazard analysis. This post is my attempt to put what I have learned in one place, in plain language, and to connect it to the equipment I have actually handled. Corrections from people who do this for a living are very welcome.</p>
+
+<h2>1. The basics: why things burn</h2>
+<p>The classic <strong>fire triangle</strong> has three sides: fuel, oxygen and heat. Take any one away and the fire stops. Fire engineers often add a fourth side, the chemical chain reaction, which gives the <strong>fire tetrahedron</strong> and explains why some extinguishing agents work by interrupting the reaction instead of cooling or smothering.</p>
+<p>In a process plant the first two sides are everywhere. Hydrocarbons are the fuel and air is the oxygen. That leaves heat, in the form of an ignition source, as the side we usually try to control. Hot surfaces, sparks, static electricity, electrical equipment, hot work such as welding, and even a vehicle engine can all be enough.</p>
+
+<h3>Flammable limits</h3>
+<p>A gas or vapour burns only within a range of concentrations in air. Below the <strong>lower explosive limit (LEL)</strong> the mixture is too lean. Above the <strong>upper explosive limit (UEL)</strong> it is too rich. Methane is often quoted at roughly 5 to 15 percent by volume in air, and propane at roughly 2 to 10 percent. These are approximate figures, and the safety data sheet for the actual material is the proper source.</p>
+<p>One consequence surprised me: a pipe full of pure gas is not itself explosive, because it is far above the UEL. The danger appears when the gas leaks and mixes with air, passing through the flammable range as it disperses. That is why gas detectors alarm at a small percentage of the LEL, long before an explosive mixture exists.</p>
+
+<h3>Two numbers that are easy to confuse</h3>
+<table>
+  <tr><th>Term</th><th>What it means</th></tr>
+  <tr><td>Flash point</td><td>The lowest temperature at which a liquid gives off enough vapour to ignite briefly when a flame or spark is present.</td></tr>
+  <tr><td>Autoignition temperature</td><td>The temperature at which a material ignites on its own with no spark or flame. Hot surfaces in a plant can reach this.</td></tr>
+</table>
+
+<h2>2. What a release can turn into</h2>
+<p>When flammable material escapes, what happens next depends on whether it is a liquid or a gas, whether it is under pressure, how it disperses, and when it finds an ignition source.</p>
+<table>
+  <tr><th>Event</th><th>Short description</th></tr>
+  <tr><td>Pool fire</td><td>A liquid spill that evaporates and burns at its surface.</td></tr>
+  <tr><td>Jet fire</td><td>A pressurised release that ignites and burns as a long, high-momentum flame. It can cut through steel and heat nearby equipment.</td></tr>
+  <tr><td>Flash fire</td><td>A fast-burning vapour cloud with little overpressure. Dangerous to anyone inside the cloud.</td></tr>
+  <tr><td>Vapour cloud explosion</td><td>A flammable cloud that ignites in a congested or confined area, producing a damaging blast wave.</td></tr>
+  <tr><td>BLEVE</td><td>A pressurised liquid vessel that fails when heated, releasing and igniting its contents in a fireball.</td></tr>
+</table>
+<p>The BLEVE matters for Ghana's LPG sector, because bulk LPG is stored as a pressurised liquid and a fire near a vessel can lead to this outcome if the vessel is not protected or the fire is not controlled.</p>
+
+<h2>3. Layers of protection</h2>
+<p>No single device keeps a plant safe. The industry approach is to stack independent layers, so a failure in one is caught by another. A common way to draw it is the <strong>bow-tie</strong>: threats on the left, a central "top event" (here, loss of containment), and consequences on the right, with barriers on both sides.</p>
+
+<figure>
+<svg viewBox="0 0 780 300" role="img" aria-label="Bow-tie diagram: threats on the left, prevention barriers, loss of containment in the centre, mitigation barriers, then consequences on the right.">
+  <g font-family="Georgia, serif" font-size="13" fill="#222">
+    <!-- column labels -->
+    <text x="80" y="22" text-anchor="middle" font-weight="bold">Threats</text>
+    <text x="245" y="22" text-anchor="middle" font-weight="bold">Prevention barriers</text>
+    <text x="390" y="22" text-anchor="middle" font-weight="bold">Top event</text>
+    <text x="535" y="22" text-anchor="middle" font-weight="bold">Mitigation barriers</text>
+    <text x="700" y="22" text-anchor="middle" font-weight="bold">Consequences</text>
+
+    <!-- connectors -->
+    <g stroke="#999" stroke-width="1.5" fill="none">
+      <line x1="150" y1="80" x2="175" y2="80"/>
+      <line x1="150" y1="160" x2="175" y2="160"/>
+      <line x1="150" y1="240" x2="175" y2="240"/>
+      <line x1="315" y1="160" x2="340" y2="160"/>
+      <line x1="440" y1="160" x2="465" y2="160"/>
+      <line x1="605" y1="80" x2="630" y2="80"/>
+      <line x1="605" y1="160" x2="630" y2="160"/>
+      <line x1="605" y1="240" x2="630" y2="240"/>
+    </g>
+
+    <!-- threats -->
+    <g fill="#f0efe9" stroke="#888">
+      <rect x="10" y="50" width="140" height="60" rx="4"/>
+      <rect x="10" y="130" width="140" height="60" rx="4"/>
+      <rect x="10" y="210" width="140" height="60" rx="4"/>
+    </g>
+    <text x="80" y="84" text-anchor="middle">Overpressure</text>
+    <text x="80" y="160" text-anchor="middle">Corrosion or</text>
+    <text x="80" y="177" text-anchor="middle">seal failure</text>
+    <text x="80" y="236" text-anchor="middle">Wrong isolation or</text>
+    <text x="80" y="253" text-anchor="middle">missed handover</text>
+
+    <!-- prevention -->
+    <rect x="175" y="50" width="140" height="220" rx="4" fill="#e8eef5" stroke="#6b86a8"/>
+    <text x="245" y="95" text-anchor="middle">Sound design</text>
+    <text x="245" y="135" text-anchor="middle">Inspection and</text>
+    <text x="245" y="152" text-anchor="middle">maintenance</text>
+    <text x="245" y="192" text-anchor="middle">Pressure safety</text>
+    <text x="245" y="209" text-anchor="middle">valves</text>
+    <text x="245" y="249" text-anchor="middle">Permit-to-work</text>
+
+    <!-- top event -->
+    <circle cx="390" cy="160" r="50" fill="#f6e3dc" stroke="#b5654a" stroke-width="1.5"/>
+    <text x="390" y="156" text-anchor="middle" font-weight="bold">Loss of</text>
+    <text x="390" y="173" text-anchor="middle" font-weight="bold">containment</text>
+
+    <!-- mitigation -->
+    <rect x="465" y="50" width="140" height="220" rx="4" fill="#e6f0e6" stroke="#6f9a6f"/>
+    <text x="535" y="85" text-anchor="middle">Gas detection</text>
+    <text x="535" y="120" text-anchor="middle">Shutdown and</text>
+    <text x="535" y="137" text-anchor="middle">isolation</text>
+    <text x="535" y="172" text-anchor="middle">Deluge or foam</text>
+    <text x="535" y="207" text-anchor="middle">Fire-resistant</text>
+    <text x="535" y="224" text-anchor="middle">coatings</text>
+    <text x="535" y="257" text-anchor="middle">Emergency response</text>
+
+    <!-- consequences -->
+    <g fill="#f0efe9" stroke="#888">
+      <rect x="630" y="50" width="140" height="60" rx="4"/>
+      <rect x="630" y="130" width="140" height="60" rx="4"/>
+      <rect x="630" y="210" width="140" height="60" rx="4"/>
+    </g>
+    <text x="700" y="84" text-anchor="middle">Jet or pool fire</text>
+    <text x="700" y="164" text-anchor="middle">Flash fire</text>
+    <text x="700" y="244" text-anchor="middle">Explosion</text>
+  </g>
+</svg>
+<figcaption>A simplified bow-tie for a flammable release. My own sketch for learning, not a risk assessment of any real plant.</figcaption>
+</figure>
+
+<h3>Prevention: stop the release</h3>
+<p>This side covers sound design, inspection and corrosion management, and overpressure protection. A <strong>pressure safety valve</strong> opens at its set pressure to stop equipment being overpressured. It sits on the prevention side of the bow-tie because it protects the vessel or pipe from failing. A PSV that leaks, sticks or is missing is a barrier that cannot be trusted. This is the part I have seen up close: on the test bay at Rigworld, a valve with a damaged seat and a gasket that was not sealing leaked and took about four attempts to pass. On a bench that is an inconvenience. On a plant it would be a hole in a layer of protection.</p>
+<p>The other prevention barrier I keep coming back to is the <strong>permit-to-work</strong> system, which controls who can work on what, under which isolations, and who knows about it. It also covers <strong>hot work permits</strong>, which normally require gas testing, isolation and a fire watch before any ignition source is introduced.</p>
+
+<h3>Mitigation: limit the damage</h3>
+<p>If containment is lost anyway, the next layers aim to reduce the consequences:</p>
+<ul>
+  <li><strong>Fire and gas detection</strong> to find a leak early and trigger alarms and shutdown.</li>
+  <li><strong>Shutdown and isolation valves</strong> to cut off the fuel supply and limit the inventory that can burn.</li>
+  <li><strong>Active fire protection</strong> such as deluge, water spray and foam to cool equipment and control fires.</li>
+  <li><strong>Passive fire protection</strong> such as fire-resistant coatings, which buy time for evacuation and for equipment to survive.</li>
+  <li><strong>Emergency response</strong>, including muster points, drills and trained teams.</li>
+</ul>
+
+<h3>Hazardous area classification</h3>
+<p>Places where flammable gas might appear are divided into zones so that only suitably certified equipment is installed there. For gas, Zone 0 is where an explosive atmosphere is present continuously or for long periods, Zone 1 is where it is likely in normal operation, and Zone 2 is where it is not likely and would last only briefly if it occurred (see IEC 60079-10-1). The purpose is simple: remove electrical ignition sources from the places where fuel is most likely to be present.</p>
+
+<h2>4. Three case studies</h2>
+
+<h3>Piper Alpha, North Sea, 1988</h3>
+<p>On 6 July 1988 explosions and fire destroyed the Piper Alpha platform. 167 people died, which makes it the worst offshore oil and gas disaster on record. The link to my own work is uncomfortably direct. The pressure relief valve on one of two condensate pumps had been taken off for maintenance under one permit, while the pump itself was being overhauled under another, and a blind flange had been fitted in its place without being leak-tested. Lord Cullen's inquiry found that weak shift handover and loose use of the permit-to-work system left the night crew unaware that the valve was missing. When they started the other pump, condensate escaped from the weak point. The leak was small, but the large inventory of connected pipelines fed what followed.</p>
+<p>What I take from it: a safety valve is only one barrier, and here it was defeated by gaps in the paperwork and communication around it. Cullen's report led to major changes in how offshore safety is regulated in the UK.</p>
+
+<h3>BP Texas City refinery, USA, 2005</h3>
+<p>On 23 March 2005 explosions and fires at BP's Texas City refinery killed 15 people and injured 180. During start-up of an isomerization unit, a distillation tower was overfilled, and its relief system sent flammable liquid to a blowdown drum that vented to the open air. The drum overflowed, a vapour cloud formed, and it ignited. Investigators judged the likely ignition source to be a vehicle engine that was running nearby. Everyone who died was a contractor working in or near temporary trailers, some sited only about 120 feet from the drum. The CSB also found that cost considerations had discouraged replacing the drum with a flare system.</p>
+<p>What I take from it: where people are placed matters, and a design that vents flammable material to the open air removes a barrier a flare would have provided. Level alarms and instruments that are known to be faulty are also a failed layer.</p>
+
+<h3>Atomic Junction, Accra, Ghana, 2017</h3>
+<p>This one is close to home. On the evening of 7 October 2017 a petrol tanker offloading at a GOIL station caught fire, and the blast spread across the gas and fuel site at Atomic Junction in Madina, Accra. The Presidency reported seven deaths. Reports differ on the number injured and on the exact trigger, so I will not guess at the cause. The government's response is clear, though. It moved LPG distribution to a cylinder recirculation model, announced mandatory training and certification for staff of regulators and gas marketing companies, and decided to make Ghana Standards Authority guidelines on LPG handling binding technical regulations.</p>
+<p>What I take from it: the same ideas apply at the scale of a filling station. Location, handling standards and trained people are barriers too, and in a dense city the consequences reach far beyond the fence.</p>
+
+<h2>5. A short checklist I use to think about a hazard</h2>
+<p>This is a personal thinking aid, not a company procedure.</p>
+<ol>
+  <li><strong>What is the fuel</strong>, how much of it is there, and at what pressure and temperature?</li>
+  <li><strong>How could it get out?</strong> Corrosion, seals, overpressure, operator error, maintenance.</li>
+  <li><strong>What ignition sources are nearby</strong>, including hot work and vehicles?</li>
+  <li><strong>What barriers stand between the fuel and the people</strong>, and who last checked that each one works?</li>
+  <li><strong>If a barrier is removed for maintenance, how does everyone find out?</strong></li>
+  <li><strong>Where are people</strong> relative to the worst credible event?</li>
+</ol>
+
+<h2>6. How this connects to what I want to study</h2>
+<p>Everything above started from equipment I could touch: a valve that leaked on a test bench. Learning about Piper Alpha showed me that the same valve, left out of the picture by a missed handover, can be part of a catastrophe. That is the problem I want to work on: making sure the barriers we install are actually in place, tested, and understood by the people who depend on them.</p>
+<p>I want to go further than qualitative lists. I would like to learn how to model fire and explosion consequences, how to quantify risk, and how to design protection so that it works when it is needed. My own country's gas sector is growing, and I want the safety engineering behind it to grow with it.</p>
+
+<div class="note"><strong>What I am not claiming.</strong> I have not designed a fire protection system, carried out a hazard study or investigated an incident. The facts about incidents come from the investigation reports and sources listed below, and the numbers for flammable limits are approximate textbook values. Nothing here should be used for field decisions without the relevant standards and your company's procedures.</div>
+
+<h2>Sources</h2>
+<ul class="refs">
+  <li>Institution of Chemical Engineers, <a href="https://www.icheme.org/media/1982/lpb261_pg03.pdf">"Piper Alpha: What have we learned?"</a>, Loss Prevention Bulletin 261, 2018.</li>
+  <li>The Chemical Engineer, <a href="https://www.thechemicalengineer.com/features/piper-alpha-the-disaster-in-detail/">"Piper Alpha: The Disaster in Detail"</a>.</li>
+  <li>Encyclopaedia Britannica, <a href="https://britannica.com/print/article/2208968">"Piper Alpha disaster"</a>.</li>
+  <li>US Chemical Safety and Hazard Investigation Board, <a href="https://www.csb.gov/assets/1/20/CSBFinalReportBP.pdf?13841">Refinery Explosion and Fire (BP Texas City), Report 2005-04-I-TX</a>.</li>
+  <li>CSB, <a href="https://www.csb.gov/newsroom/detail.aspx?nid=205">news release on the Texas City findings</a>.</li>
+  <li>Government of Ghana, Office of the President, <a href="https://presidency.gov.gh/index.php/briefing-room/news-style-2/409-new-government-regulatory-measures-following-gas-explosion-at-atomic-junction">"New Government Regulatory Measures, Following Gas Explosion at Atomic Junction"</a>, October 2017.</li>
+  <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/2017_Atomic_Junction_gas_explosion">"2017 Atomic Junction gas explosion"</a> (background only).</li>
+</ul>
+</article>
+
+<footer>
+  <p>I currently work on the safety side at Rigworld, running toolbox briefings. These views are my own and do not describe any company's procedures.</p>
+  <p>Kezia Quarm · <a href="https://github.com/keziaquarm6">GitHub</a></p>
+</footer>
+
+</body>
+</html>

@@ -4,6 +4,11 @@ Personal notes by Kezia Quarm on galvanic corrosion, PTFE-coated fasteners, and 
 
 **Read the post:** https://keziaquarm6.github.io/Offshore-valve-corrosion-management/
 
+## Posts
+
+1. **Offshore Valve Corrosion** (`index.html`): galvanic corrosion, PTFE-coated fasteners and valve testing, from my 2023 internship.
+2. **How Fires and Explosions Happen in Oil and Gas, and What Stops Them** (`fire-explosion-hazards.html`): the fire triangle, flammable limits, layers of protection, and three case studies (Piper Alpha 1988, Texas City 2005, Atomic Junction 2017).
+
 ## What this is
 
 A learner's reflection, not a company procedure or a tested engineering standard. It covers:
@@ -13,7 +18,8 @@ A learner's reflection, not a company procedure or a tested engineering standard
 - A personal checklist for inspecting coated fasteners
 - What I saw hydrotesting pressure safety valves
 
+The fire and explosion post is my own study of the field, linked to the valve work above. It is not a design guide.
+
 ## What it is not
 
 I did not run corrosion tests or measure coating life. Nothing here should be used for field decisions without checking the relevant standards (ASTM G82, ASME B16.34, API 598, API 527) and your company's procedures.
-
