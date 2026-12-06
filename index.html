@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kezia Quarm | Notes on Valves, Coatings, and Corrosion</title>
-<meta name="description" content="Notes from an offshore valve and fastener internship: galvanic corrosion, PTFE-coated fasteners, and why valves fail.">
+<meta name="description" content="Notes from an offshore valve and fastener internship: galvanic corrosion, PTFE-coated fasteners, valve seat and seal failures, and the questions they raised.">
 <style>
   body { font-family: Georgia, "Times New Roman", serif; line-height: 1.7; color: #222; max-width: 700px; margin: 0 auto; padding: 32px 20px 64px; background: #fdfdfb; }
   header { border-bottom: 1px solid #ddd; margin-bottom: 28px; padding-bottom: 12px; }
@@ -33,7 +33,7 @@
 <h1>What I Learned About Bolts, Coatings, and Corrosion on an Offshore Valve Internship</h1>
 <div class="meta">Reflections from my internship at Rigworld, 2023</div>
 
-<p>In 2023 I spent several months as an intern at Rigworld in Ghana, rotating through three workshops: Steadfast, Hydrasun, and Score. I am a petroleum engineering graduate, not a corrosion specialist, so this post is a set of notes from a learner. I wrote it to organize what I saw and read, and I would welcome corrections from people who do this work every day.</p>
+<p>In 2023 I spent several months as an intern at Rigworld in Ghana, rotating through three workshops: Steadfast, Hydrasun, and Score. I am a petroleum engineering graduate, not a corrosion specialist, so this post is a set of notes from a learner. Alongside the workshops I also read P&amp;IDs to confirm piping layouts and valve boundaries during isolation work. I wrote it to organize what I saw and read, and I would welcome corrections from people who do this work every day.</p>
 
 <h2>Why two metals touching matters</h2>
 <p>When two different metals are in electrical contact in a wet, salty environment, the less noble metal corrodes faster than it would alone. This is galvanic corrosion. Carbon steel is less noble than 316 stainless steel, so in a carbon steel and 316 couple in seawater, it is the carbon steel that is attacked, not the stainless.</p>
@@ -47,7 +47,7 @@
 </table>
 
 <h2>What I saw at Steadfast</h2>
-<p>At Steadfast, I helped manufacture stud bolts and nuts, and I saw them finished with a PTFE coating. The point of the coating is to keep the fastener from sitting in direct metal contact with the flange or valve body, and to help with corrosion resistance. What stayed with me is that a coating is a barrier, not a guarantee. It protects only as long as it is undamaged, which is why handling and inspection matter as much as the coating itself.</p>
+<p>At Steadfast, I helped make stud bolts and nuts by thread rolling, cutting and chamfering, and I saw them finished with a PTFE coating. The point of the coating is to keep the fastener from sitting in direct metal contact with the flange or valve body, and to help with corrosion resistance. What stayed with me is that a coating is a barrier, not a guarantee. It protects only as long as it is undamaged, which is why handling and inspection matter as much as the coating itself.</p>
 
 <h2>What I saw at Hydrasun and Score</h2>
 <p>At Hydrasun I worked on fixing fittings on hoses. At Score, I was part of a team of six hydrotesting pressure safety valves (PSVs) in the test bay, using a hydraulic hand pump to bring them up to pressure.</p>
@@ -67,12 +67,20 @@
 
 <div class="note"><strong>What I am not claiming.</strong> I did not run corrosion tests or measure how long coatings last. I do not have data to rank these pairings. These are observations and reading, shared so I can learn from others.</div>
 
+<h2>Questions this raised</h2>
+<p>Working on the test bench showed me how a failure starts. It did not teach me how to predict one. Three questions stayed with me. I have not studied them yet, so they are questions and not findings.</p>
+<ul>
+  <li><strong>Seats and seals over time.</strong> A valve that seals on the bench does not always keep sealing in service. Why do damaged seats and poorly seated gaskets leak, and how well does a short pressure test predict long-term sealing? I started with a literature review on a related problem, <a href="https://github.com/keziaquarm6/well-seal-integrity-review">well seal integrity</a>.</li>
+  <li><strong>Fasteners under load.</strong> A coating protects only while it is intact, and tightening can damage it. How do coated fasteners behave under load, repeated cycles and corrosion together, and how would I test that properly?</li>
+  <li><strong>From one valve to the whole system.</strong> In the workshop I fixed one valve at a time. What does one failed component do to a plant or a power supply, and how is that risk estimated?</li>
+</ul>
+
 <h2>Why this matters to me</h2>
-<p>Ghana's gas and oil infrastructure depends on equipment that works every time it is asked to. Watching a valve fail on a test bench made me want to understand failure before it happens in the field: how seals, seats, and coatings degrade, and what stops it. I am applying to graduate study to build that knowledge properly, with a focus on well and pipeline integrity and the safety and reliability of gas infrastructure.</p>
+<p>Ghana's gas and oil infrastructure depends on equipment that works every time it is asked to. Watching a valve fail on a test bench made me want to understand failure before it happens in the field: how seals, seats, and coatings degrade, how to test and model that, and what stops it. I am applying to graduate study to build that knowledge properly, with a focus on the integrity, safety and reliability of gas infrastructure. My other post, on <a href="fire-explosion-hazards.html">fire and explosion hazards</a>, looks at the same question from the fire side.</p>
 </article>
 
 <footer>
-  <p>I currently work as a Health and Safety Officer at Rigworld. These views are my own and do not describe any company's procedures.</p>
+  <p>I currently work as Safety Lead at Rigworld Solutions. These views are my own and do not describe any company's procedures.</p>
   <p>Kezia Quarm · <a href="https://github.com/keziaquarm6">GitHub</a></p>
 </footer>
 
