@@ -1,0 +1,233 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\fancyhead[L]{\small Quarm --- Barrier failure in flammable releases}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries When Barriers Fail: Four Flammable-Release Incidents\\[2pt]
+and Screening Calculations for a High-Pressure Gas Leak}\\[8pt]
+{\large Kezia Quarm}\\[2pt]
+{\small B.Tech Petroleum Engineering (First Class Honours), Takoradi Technical University, Ghana}\\[2pt]
+{\small December 2026 \quad$\cdot$\quad Literature-based case study with illustrative calculations. No new experimental or plant data.}
+\end{center}
+
+\begin{abstract}
+\noindent Major fires and explosions in oil and gas seldom come from one failure. This paper reviews four incidents with flammable releases: Piper Alpha (1988), BP Texas City (2005), an LPG tanker explosion at Takoradi (May 2017) and the Atomic Junction explosions in Accra (October 2017). It draws on the public inquiry and the Chemical Safety Board investigation for the first two (through the institutional summaries listed in Section 2) and on government statements and press reports for the two Ghanaian cases, for which no full public investigation report was found. For each incident it lists the task being done when containment was lost and the barriers that the sources document as failed or absent. In these four cases the release came during a restart after maintenance, a unit start-up or a tanker offloading, and the people harmed were close to the release. The paper then adds three screening calculations for a hypothetical high-pressure natural gas leak: choked release rate through a small hole, gas build-up in a ventilated enclosure, and jet-fire heat output. A 10~mm hole at 70~bar(g) releases about 0.9~kg/s of methane; in a 1,000~m$^3$ module ventilated at 6 air changes per hour, a 6~mm hole at 30~bar(g) takes about 46~s to reach 20\,\% of the lower explosive limit. The calculations are textbook relations with stated simplifications. They are not a dispersion or consequence model, and the paper ends by naming the modelling that would come next.
+\end{abstract}
+
+\noindent\textbf{Keywords:} process safety, loss of containment, barrier analysis, LPG, jet fire, flammable limits, Ghana
+
+\section{Introduction}
+
+Fire needs fuel, oxygen and an ignition source. In an oil and gas facility the fuel and the air are always present, so safety depends mostly on two things: keeping the fuel inside pipes and vessels, and keeping ignition sources away from any fuel that escapes. Engineers describe this as layers of protection, or barriers, and a standard way to draw them is the bow-tie, with threats on the left, the loss of containment at the centre and consequences on the right \cite{deruijter2016}. Reason's well-known picture of slices of cheese makes the same point: harm follows when the holes in several layers line up \cite{reason2000}.
+
+This matters in Ghana for a practical reason. LPG cylinders are being promoted as a replacement for charcoal and firewood, and the country has a gas processing plant at Atuabo. Two flammable-gas explosions in 2017, five months apart, are within living memory of the author, who was a schoolchild in Takoradi when the first occurred on the road beside the university where she later studied.
+
+The aim here is modest and specific. First, to compare how barriers failed in four well-documented incidents, using the same simple structure for each. Second, to put numbers on the release step with textbook equations, so that the size of the problem (kilograms per second, minutes to a flammable atmosphere) can be seen and not only described. The author has not investigated any incident or designed a protection system, and the paper makes no claim to have done so.
+
+\section{Method}
+
+\paragraph{Case selection.} Two incidents are the best-documented process safety accidents in the open literature (Piper Alpha and BP Texas City). Two are Ghanaian LPG incidents of 2017 that the author knows locally. The set is small and chosen for relevance, not sampled, so it cannot support statistical claims.
+
+\paragraph{Sources.} For Piper Alpha: the facts are taken from the Institution of Chemical Engineers review of what was learned \cite{macleod2018}, which summarises the public inquiry \cite{cullen1990}; the inquiry report itself was not read in full. For Texas City: the Chemical Safety Board (CSB) digest \cite{csb2025}, news releases \cite{csbtrailers} and public-meeting slides \cite{csbslides}; the final report \cite{csbfinal} was not read in full. For Takoradi and Atomic Junction, no full investigation report was found in the open sources searched, so the accounts rest on a government statement \cite{presidency2017} and press reports, including reports of the Western Regional committee's findings \cite{graphic2017,graphic2017b,citi2017,ap2017,africanews2017}. Where accounts differ, both are given.
+
+\paragraph{Barrier classification.} Each incident is described by the task under way, the release, and the outcome (Table~\ref{tab:cases}). A second table marks which of six barrier layers the sources document as failed or absent (Table~\ref{tab:barriers}). A blank cell means ``not reported in the sources read''. It is not evidence that the barrier worked.
+
+\paragraph{Calculations.} Three standard relations (Section~\ref{sec:calc}) are evaluated for a hypothetical methane release. Inputs are listed in Table~\ref{tab:inputs}, and the Python script that reproduces every number is in the accompanying repository.
+
+\section{The four incidents}
+
+\begin{table}[h]
+\centering\small
+\caption{Task under way, release and outcome in four incidents. Figures are as stated in the cited sources; Ghanaian press totals differ between reports.}
+\label{tab:cases}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+Incident & Task under way & Release & Outcome \\
+\midrule
+Piper Alpha, North Sea, 6 Jul 1988 \cite{macleod2018} & Standby condensate pump A restarted after pump B tripped, while its relief valve was off for recertification & Condensate (mainly propane) leaked from a blind flange fitted in place of the relief valve; the inquiry's estimate was as little as 30~kg in about 30~s & 167 died; 61 of 226 on board survived \\[3pt]
+BP Texas City, USA, 23 Mar 2005 \cite{csb2025,csbslides} & Start-up of an isomerisation unit; a tower was overfilled & Relief valves sent flammable liquid to a blowdown drum with an open vent stack; it overflowed and formed a vapour cloud that ignited & 15 died, 180 injured \\[3pt]
+Takoradi, Ghana, 9 May 2017 \cite{graphic2017,graphic2017b,citi2017,ap2017} & LPG tanker discharging into storage tanks at a household-products factory beside the Sekondi--Takoradi road & Gas leak during discharge; the tanker and a storage tank exploded. Accounts of the cause differ & Early reports said 80 to over 100 injured; the regional committee later put the total at 180, including firefighters \\[3pt]
+Atomic Junction, Accra, 7 Oct 2017 \cite{presidency2017} & Petrol tanker offloading at a filling station next to a gas depot & Fire at the station spread to the adjacent gas site; the trigger was not established in the sources read & 7 died, 132 injured (government figures) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Piper Alpha}
+Two condensate pumps shared a duty. During the day shift, pump A was isolated for maintenance and its pressure relief valve was removed for recertification under a separate permit; a blind flange was fitted where the valve had been, but it was not leak-tested \cite{macleod2018}. When pump B tripped in the evening, the night crew started pump A. They did not know the relief valve was missing: the maintenance permits had been suspended overnight, and the practice of leaving signed-off permits in the control room or safety office meant the information did not reach them \cite{macleod2018}. Condensate leaked from the flange, ignited, and the explosion and the fires that followed ruptured gas lines. The inquiry asked four questions about the permit-to-work system (its adequacy, compliance, training and monitoring) and the answer to all four was no \cite{macleod2018}. The relief valve, the permit system and the shift handover were three barriers that failed together.
+
+\subsection{BP Texas City}
+During start-up, a distillation tower was overfilled with flammable liquid. Its relief valves discharged the liquid into a blowdown drum with a stack open to the atmosphere. The drum overfilled and the liquid erupted from the stack, then vaporised into a cloud that ignited and exploded \cite{csb2025}. The CSB presented the idling diesel pickup truck parked about 25~ft from the drum as the ignition source \cite{csbslides}. All fatalities occurred in or around contractor trailers, the nearest 121~ft from the release; occupants were injured as far as 479~ft away \cite{csb2025,csbtrailers}. The CSB's recommendations point to the failed layers: multiple level indicators and automatic controls to prevent overfilling, a safer alternative to atmospheric blowdown stacks, and the siting of occupied trailers \cite{csb2025}. The sixth edition of API RP~521 (2014) now requires inherently safer alternatives to atmospheric discharge where a vapour cloud explosion is possible \cite{csb2025}.
+
+\subsection{Takoradi, May 2017}
+On 9 May 2017 an LPG tanker was discharging into storage tanks at the Ghana Household Utilities Manufacturing Company (GHUMCO) site on the Sekondi--Takoradi road near Takoradi Technical University \cite{graphic2017}. A stationary tank and the discharging tanker both exploded \cite{graphic2017b}; the injured included firefighters who had come to fight the fire, as well as students, police officers and passers-by \cite{citi2017}. A regional committee of enquiry put the total injured at 180 and blamed the actions of the tanker driver's mate \cite{citi2017}. Early reports gave other explanations, such as a leak at the receiving tank or missing lid bolts on the tanker, and no official cause had been issued at that point \cite{africanews2017}. I therefore treat the exact initiating fault as unsettled. What the sources do agree on is the setting: an ordinary transfer operation, next to a public road, with responders and the public close enough to be hurt.
+
+\subsection{Atomic Junction, Accra, October 2017}
+On the evening of 7 October 2017 a petrol tanker offloading at a filling station caught fire, and the fire spread to the neighbouring gas depot. The Presidency reported seven deaths and 132 injuries \cite{presidency2017}. Cabinet's response shows which layers the government judged weak: bottling plants were to move away from congested commercial and residential areas under an LPG cylinder recirculation model; staff of regulators and marketing companies were to be trained and certified; Ghana Standards Authority guidelines on handling, storage and distribution of LPG were to become technical regulations; and high-risk stations were to be closed \cite{presidency2017}. The trigger was not established in the sources read, so no initiating failure is assigned.
+
+\subsection{Barrier layers compared}
+
+\begin{table}[h]
+\centering\small
+\caption{Barrier layers that the cited sources document as failed or absent ($\bullet$). A blank means not reported in the sources read, not that the barrier worked.}
+\label{tab:barriers}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & Containment & Procedures & Instrument- & Siting & Ignition & Emergency \\
+ & and design & and permits & ation & and people & control & response \\
+\midrule
+Piper Alpha & $\bullet$ & $\bullet$ & & & & $\bullet$ \\
+BP Texas City & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & \\
+Takoradi 2017 & $\bullet$ & $\bullet$ & & $\bullet$ & & $\bullet$ \\
+Atomic Junction & & $\bullet$ & & $\bullet$ & & \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+\raggedright\footnotesize Basis for each mark: Piper Alpha, relief valve removed and flange not leak-tested; permits and handover; evacuation listed among lessons \cite{macleod2018}. Texas City, atmospheric blowdown stack; overfill during start-up; level instrumentation (the CSB recommended multiple level indicators and automatic controls); trailers 121 ft away; running vehicle 25 ft away \cite{csb2025,csbslides}. Takoradi, leak during discharge, actions of the tanker crew, adjacent public road, firefighters among the injured \cite{graphic2017,citi2017,africanews2017}. Atomic Junction, training, binding standards and siting measures ordered after the event \cite{presidency2017}.
+\end{table}
+
+\subsection{What the four cases share}
+Three observations hold for this small set, and no more should be read into four cases.
+
+\begin{enumerate}
+\item \textbf{Not steady operation.} Each release came during a restart after maintenance, a unit start-up, or a tanker offloading. These are the moments when valves are being moved, work is being handed over and normal checks are easiest to skip.
+\item \textbf{More than one barrier.} In none of the cases do the sources point to a single failure. At Piper Alpha a missing relief valve was compounded by permits and handover; at Texas City an overfilled tower met an atmospheric vent, parked vehicles and trailers.
+\item \textbf{People close by.} The Texas City fatalities were in trailers 121 to 136~ft from the drum \cite{csbtrailers}; at Takoradi the injured included firefighters and passers-by.
+\end{enumerate}
+
+\section{Screening calculations for a high-pressure gas leak}
+\label{sec:calc}
+
+The case studies describe what failed. They say little about how fast a release develops, and that is the part a fire safety engineer needs to quantify. The calculations below are screening estimates for a \emph{hypothetical} natural gas leak, using methane as the gas. They show orders of magnitude only.
+
+\subsection{Equations}
+
+\paragraph{Release rate.} For a gas leaking from a high-pressure system through a small hole, the flow chokes (reaches sonic velocity) when the upstream absolute pressure exceeds the ambient pressure by a factor of $\left(\frac{\gamma+1}{2}\right)^{\gamma/(\gamma-1)}$, which is 1.84 for $\gamma=1.31$. The mass flow is then \cite{crowl2019}
+\begin{equation}
+\dot m = C_d\,A\,P_0\sqrt{\frac{\gamma M}{R T_0}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{\gamma-1}}}
+\end{equation}
+with discharge coefficient $C_d$, hole area $A$, upstream absolute pressure $P_0$, molar mass $M$, gas constant $R$ and upstream temperature $T_0$. Setting $C_d=1$ gives an upper estimate.
+
+\paragraph{Build-up in a ventilated enclosure.} Treat the space as a single well-mixed volume $V$ with fresh air supplied at $Q_v = NV/3600$ ($N$ air changes per hour). If gas enters at volume rate $Q_g = \dot m/\rho_g$ (at ambient conditions), the gas fraction approaches
+\begin{equation}
+c_{ss}=\frac{Q_g}{Q_g+Q_v}, \qquad c(t)=c_{ss}\left[1-e^{-(Q_g+Q_v)t/V}\right],
+\end{equation}
+so the time to reach a target fraction $c^*$ is $t=-\dfrac{V}{Q_g+Q_v}\ln\!\left(1-\dfrac{c^*}{c_{ss}}\right)$, defined only if $c_{ss}>c^*$ \cite{crowl2019}.
+
+\paragraph{Jet-fire heat output.} If the escaping gas burns as a jet and combustion is complete, the heat release rate is $\dot Q=\dot m\,\Delta H_c$. This is an upper bound: it ignores incomplete combustion.
+
+\begin{table}[h]
+\centering\small
+\caption{Inputs. The enclosure, pressures, hole sizes, ventilation rates and the 20\,\% alarm level are assumed examples, not data from any plant.}
+\label{tab:inputs}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Quantity & Value & Basis \\
+\midrule
+Heat capacity ratio $\gamma$, methane & 1.31 & Textbook value near ambient \\
+Molar mass $M$ & 16.04~g/mol & Standard \\
+Ambient and upstream temperature $T_0$ & 303.15~K (30\,$^\circ$C) & Assumed, warm climate \\
+Discharge coefficient $C_d$ & 1.0 & Upper estimate \\
+Lower explosive limit (LEL) in air & 5\,\% by volume & \cite{cameo} \\
+Heat of combustion $\Delta H_c$ & 50~MJ/kg & Lower heating value, 802.3~kJ/mol \\
+Enclosure volume $V$ & 1,000~m$^3$ & Assumed, e.g.\ 20\,m $\times$ 10\,m $\times$ 5\,m \\
+Ventilation $N$ & 2, 6, 12 air changes/h & Assumed \\
+First alarm level & 20\,\% of LEL & Assumed example \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/release_and_buildup.png}
+\caption{Left: choked release rate of methane against hole diameter at three upstream pressures; the dashed line is 1~kg/s, the average rate of the Piper Alpha release (30~kg in about 30~s, of liquid condensate, so the comparison is of mass flow only). Right: steady gas level in a 1,000~m$^3$ well-mixed enclosure at 30~bar(g) for three ventilation rates, in percent of the lower explosive limit (LEL, 5\,\% methane). Hypothetical example; methane; $C_d=1$. Levels above 300\,\% of LEL mean only that the space would pass through the flammable range on the way, and the dilute-mixing formula is not meant for such levels.}
+\label{fig:calc}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Selected results for the hypothetical case. Release and heat output at 30~bar(g); build-up at 30~bar(g) in the 1,000~m$^3$ enclosure at 6 air changes per hour. ``Never'' means the steady level stays below the target.}
+\label{tab:results}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Hole (mm) & Release (kg/s) & Jet-fire heat (MW) & Steady level (\% LEL) & To 20\,\% LEL (s) & To 100\,\% LEL (s) \\
+\midrule
+3  & 0.037 & 1.9  & 67   & 207 & never \\
+6  & 0.148 & 7.4  & 242  & 46  & 281 \\
+10 & 0.411 & 20.6 & 553  & 16  & 87 \\
+25 & 2.57  & 128  & 1410 & 2.5 & 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four results stand out.
+\begin{enumerate}
+\item \textbf{Small holes release kilograms per second.} A 10~mm hole releases 0.15~kg/s at 10~bar(g), 0.41~kg/s at 30~bar(g) and 0.94~kg/s at 70~bar(g). A hole of about 10.3~mm at 70~bar(g) gives 1~kg/s, the average rate of the Piper Alpha leak. That leak was liquid condensate and the physics differs, so only the scale of the flow is comparable. The point is that a hole that is easily missed on a visual check can release a large mass of fuel in under a minute.
+\item \textbf{Ventilation does not rescue a larger leak.} At 6 air changes per hour a 6~mm hole at 30~bar(g) reaches the 20\,\% alarm level in about 46~s and the LEL in about 4.7~min (Table~\ref{tab:results}). Only the 3~mm hole stays below the LEL at 6 and 12 air changes per hour, and even it passes the alarm level in roughly 3.5 to 4.5 min.
+\item \textbf{The time windows are short.} The detector, the shutdown logic and the isolation valves must act within tens of seconds to a few minutes, on these assumptions. Whether they do is a design and testing question, and Piper Alpha is the reminder: the relief valve was missing and the people on shift did not know.
+\item \textbf{A burning jet is a large fire.} The same releases would give 1.9~MW (3~mm) to 128~MW (25~mm) as jet fires at 30~bar(g), by this upper-bound estimate. Heat of this size can heat nearby equipment and is the reason passive and active fire protection matter.
+\end{enumerate}
+
+\section{Limitations}
+
+\begin{itemize}
+\item The calculations are textbook screening relations. They are not dispersion modelling, computational fluid dynamics, explosion overpressure modelling or a quantitative risk assessment.
+\item The well-mixed enclosure model understates local concentrations. Methane is lighter than air and a high-pressure jet mixes unevenly, so gas can reach flammable levels near a leak before the whole space does. The release rate is also held constant, which overstates it as the system depressurises, and no isolation or shutdown is modelled.
+\item The enclosure, hole sizes, pressures, ventilation and alarm level are assumed. No data from any real plant were used, because none were available to the author.
+\item The Ghanaian accounts rest on government statements and press reports. Casualty figures and the cause at Takoradi differ between sources.
+\item The Piper Alpha 30~kg figure is the inquiry's estimate of the release leading to the first explosion and is used here only for scale.
+\item The public inquiry and the CSB final report were not read in full; their findings are taken from the summaries cited in Section 2. Four cases are also a small and purposive set, and common features may not generalise.
+\end{itemize}
+
+\section{Direction for further work}
+
+The next step is to replace each simplification with a method that quantifies it. A gas jet from a valve or flange leak could be simulated in an enclosure, with and without ventilation, to see where a flammable cloud forms and how long it takes. The overpressure of an ignited cloud could be estimated with an established explosion model and compared with the structures and people nearby. The build-up times could be set against detection and isolation times and against realistic evacuation and response behaviour, including that of firefighters, who were among the injured at Takoradi. A suitable study object would be the failure of a high-pressure gas valve or pipeline at a gas processing facility, such as the plant at Atuabo in Ghana's Western Region, for which operating data would be needed from the operator. The questions would be how fast a leak escalates, which barrier must act in which time window, and how that compares with how long each barrier takes in practice.
+
+\section*{Acknowledgement and status}
+Self-directed study written alongside applications for graduate study in fire safety and petroleum engineering. It has not been peer reviewed. Corrections from practitioners are welcome.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{2pt}
+\bibitem{cullen1990} Cullen, W.\,D. (1990). \emph{The Public Inquiry into the Piper Alpha Disaster}. London: HMSO.
+\bibitem{macleod2018} Macleod, F., Richardson, S. (2018). Piper Alpha: What have we learned? \emph{Loss Prevention Bulletin} 261, Institution of Chemical Engineers, June 2018, p.~3 ff. \url{https://www.icheme.org/media/1982/lpb261_pg03.pdf}
+\bibitem{csbfinal} U.S. Chemical Safety and Hazard Investigation Board (2007). \emph{Refinery Explosion and Fire, BP Texas City, Texas, March 23, 2005 (15 Killed, 180 Injured)}. Investigation Report No.\ 2005-04-I-TX. \url{https://www.csb.gov/assets/1/20/CSBFinalReportBP.pdf}
+\bibitem{csbslides} U.S. Chemical Safety and Hazard Investigation Board (20 March 2007). \emph{Investigation of the March 23, 2005, Explosion and Fire at the BP Texas City Refinery}, public meeting presentation.
+\bibitem{csb2025} U.S. Chemical Safety and Hazard Investigation Board (2025). \emph{Investigation Digest: The 20th Anniversary of the 2005 Fatal BP America Refinery Explosion}. March 2025.
+\bibitem{csbtrailers} U.S. Chemical Safety and Hazard Investigation Board. CSB releases trailer blast damage information from BP Texas City accident (news release). \url{https://csb.gov/csb-releases-trailer-blast-damage-information-from-bp-texas-city-accident}
+\bibitem{presidency2017} Office of the President, Republic of Ghana (October 2017). New government regulatory measures following gas explosion at Atomic Junction. \url{https://presidency.gov.gh}
+\bibitem{graphic2017} Graphic Online (10 May 2017). Explosion at Takoradi leaves more than 100 injured.
+\bibitem{graphic2017b} Graphic Online. NPA donates towards treatment of Takoradi gas explosion victims.
+\bibitem{africanews2017} Africanews (10 May 2017). Ghana: over 100 people hospitalized after massive gas explosion.
+\bibitem{citi2017} Citi Newsroom (19 July 2017). Tanker driver's mate caused Takoradi gas explosion --- Report.
+\bibitem{ap2017} Associated Press (9 May 2017). Gas explosion at Ghana factory injures at least 80.
+\bibitem{reason2000} Reason, J. (2000). Human error: models and management. \emph{BMJ} 320, 768--770. doi:10.1136/bmj.320.7237.768
+\bibitem{deruijter2016} de Ruijter, A., Guldenmund, F. (2016). The bowtie method: A review. \emph{Safety Science} 88, 211--218. doi:10.1016/j.ssci.2016.03.001
+\bibitem{crowl2019} Crowl, D.\,A., Louvar, J.\,F. (2019). \emph{Chemical Process Safety: Fundamentals with Applications}, 4th ed. Pearson.
+\bibitem{cameo} NOAA CAMEO Chemicals. Methane datasheet (lower explosive limit 5\,\%). \url{https://cameochemicals.noaa.gov/chemical/8823}
+\end{thebibliography}
+
+\end{document}
